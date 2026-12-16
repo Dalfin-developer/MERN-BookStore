@@ -38,7 +38,7 @@ function App() {
       <Route path='/admin/resource' element={<AdminResource/>}/>
       <Route path='/admin/settings' element={<AdminSettings/>}/>
       <Route path='/*' element={<PageNotFound/>}/>
-
+      
     </Routes>
     </>
   )

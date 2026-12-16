@@ -624,3 +624,140 @@ HTTP methods - tells the server what action the client want to prepare
    typse of Databases
     - Relational Database (SQL Based)
     - NoSql Database
+    primary Key -  is a field that uniquely identifies each record in a collection.
+    Foreign Key - A foregin key is a field that refers to the primary key of another table or collection.
+
+    MongoDB
+-------------------------------------
+
+MongoDB is a NoSQL database,document oriented ,that stores data in json like format (BSON) instead of table
+2: Features :
+  -Database : a container of collections
+  -Collections : Equivalent to table in SQL
+  -Document : A single record in (JSON like format) collection
+  -BSON :  Binary version of JSON used internally
+  - _id Field : Every document has a unique key value
+
+4:CRUD operation
+----------------------
+   Read:- to get Documents from collections
+     -find() - used to get all Documents ; db.collections.name.find()
+     -to query from collections , use find(condition),It filter the document based on the condition ,condition is always written as object 
+     -findOne(condition) - used to get a single document
+    Create:- to insert document into the collection
+            -insertOne({one document}) : used to insert one document into the collection.Document can be an object 
+            -inserMany([doc1,doc2,doc,3....]) : used to insert multiple document at a time on to the collection
+    Update:-to edit a document from a collection
+        -updateOne({filter},{update-query:{field:value}}) -  used to update single value from a collection
+        -updateMany({filter},{update-query:{field:value}}) - used to update multiple values from a collection
+    Delete: to delete a document from the collection
+        -deleteOne()  - used to delete one document from the collection
+        -deleteMany()  - used to delete multiple documents from the collection
+
+5.Query Operator:
+       -Comparison operators - Syntax - {field:{Comparison query:value}}
+        ex:$eq,$ne,$gt,$gte,$lt,$lte,$in
+        -Logical Operators - syntax - {logical-query:[{field1:value1},{field2:value2}]}
+          ex:$and,$or ,$nor,$not
+        -Evaluation operators - syntax - {field:{evaluation-query:value}}
+         ex:$regex,$text,$where,$options
+
+6.Update operators
+        -field: $inc,$set,$unset,$rename,$currentdate
+        -Array : $pop,$push,$pull
+7.Additional operators - count() ,sort(),limit()
+8.indexing - used to make searching faster in MongoDB
+        -Why using Indexing :- faster find queries ,sorting,improves search by fields better performance for large data
+         syntax - db.collection.createindex.({fieldname:1})
+
+9.Schema design - structure of collection
+        -Embeded Schema design : add entire document details into it
+        -Reference Schema design : using primary and foreign key for reference
+
+10:Aggregation : it is used to process and transform data inside db,It is used for reports analytics,filtering ,grouping etc
+      Syntax : db.collection.aggregate({stage1},{stage 2})
+      -MongoDB uses pipeline stages  such as $match,$sort ,$project,$limit,$skip,$lookup
+
+        db.users.aggregate([
+        {
+            $lookup: {
+            from: "books",
+            localField: "email",
+            foreignField: "sellermail",
+            as: "uploadBooks"
+            }
+        }
+        ])
+11: MongoDB Atlas is a cloud based Database-as-a-service (DBaaS) provided by MongoDB . It allows developers to deploy. manage and scale 
+    mongo DB database on the cloud without handling server setup or maintainance
+
+    -Key features of MongoDb atlas : cloud hosting ,automatic scaling ,security,backup,recovery ,monitoring,easy connection
+
+        -steps to use mongoDB atlas 
+            -Create account on mongoDB atlas
+            -Create Cluster 
+            -Create DB user 
+            -Add IP address
+            -Get Connection string
+            -Connect in node JS project
+
+    -MONGOOSE
+-------------------------------------------
+1. MOngoose is an open source object data modeling (ODM)  Library for MOngoDb ,designed for use in assynchronous Node.js
+2. Use
+    -Structured scheme-based solution to model application state.
+    -built in validation
+    -Type casting 
+    -middleware to simplify data handling
+3: Schema : Structure of document stored in the collection
+    -to create a schema : create an object for the echema class of mongoose, structure/ blueprint of data
+4:Model: it represents a collection in mongoDB and is used to interact documents in that collection.
+    -to create model : use mongoose model method 
+    
+    NODE JS
+------------------------------------------
+1.Node Js Core  = Runtime + EventLoop + Async + Modules + Server + API'same
+2.Features 
+        - Fast performance : IT uses v8 engine
+        - asynchronous and non blocking : file readings API requests ,Database enquiries 
+        - Single threaded with event Loop 
+        - Scalable
+        - Huge package Ecosystem 
+        - cross platform 
+        - realtime communication : often used socket.indexOf
+        - Easy API Development
+        - Open source
+        - JSON friendly 
+        - Streaming support
+
+3: Core concepts in Node JS 
+   - runtime environment - Node JS allows the javascript to run outside the browser
+   - Event loop - Node js used event loop to handle multiple requests efficiently 
+   - non blocking - Node js does not wait for one task to finish before starting another 
+   - Modules : Node js code is organized using modules 
+            built in modules : http,fs,offset
+    - Common js (required / module.exports) : used to import /export files .
+    - HTTP server - create server using Http 
+    - Asynchronous Programming - callbacks,Promise ,async/await 
+    - File systems - read/write files using fs
+    - Streams - used to handle large files efficiently
+    - Buffer - temporary memory storage for binary data
+    - NPM[node package manager ] - npm is used to manage packages 
+    - Global : Node js is global object containing built in variables / functions . It can be used in  node app without inpor/export 
+      eg; console.log,setTimeout ,Math.Floor,process
+         process - It is the node js global object which provides the information and control over the current running node js application 
+                - environment variable : They are secret data or configuration of an application ,to hold environment variables we have to 
+                  create .env files
+
+        EXPRESS JS
+-----------------------------------------
+1. Express is a firstv minimal and flexible web framework for node js 
+2. It uses : web servers rest apis ,backend applications , MERN Stack applications
+3. Uses Express : Easy routing , middleware support , Rest API creation ,Fast development ,work with mongoDB ,large ecosystem
+
+Steps to create Express server 
+----------------------------------------------
+1.Create a folder to hold all files of project 
+2: Create a project configuration
+
+
