@@ -7,6 +7,8 @@ import Edit from '../Components/Edit'
 import UploadBooks from '../Components/UploadBooks'
 import UploadStatus from '../Components/UploadStatus' 
 import PurchaseHistory from '../Components/PurchaseHistory'
+import axiosInstance from '../../API/axiosInstance'
+
 
 function Profile() {
   const [currentTab,setCurrentTab]= useState(1)
@@ -59,8 +61,19 @@ function Profile() {
             borderRadius:"50%",
             padding:"15px"
           }}
-          src={dp || "https://img.freepik.com/premium-photo/happy-man-ai-generated-portrait-user-profile_1119669-1.jpg"}
-          alt="person "
+          src={
+                      !dp
+                        ? "https://img.freepik.com/premium-photo/happy-man-ai-generated-portrait-user-profile_1119669-1.jpg"
+                        : dp.startsWith("http")
+                          ? dp
+                          : `${axiosInstance.defaults.baseURL}/uploads/${dp}`
+                    }
+          alt="profile picture"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "https://img.freepik.com/premium-photo/happy-man-ai-generated-portrait-user-profile_1119669-1.jpg";
+        }}
         />
       </div>
 

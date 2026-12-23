@@ -5,6 +5,19 @@ const axiosInstance = axios.create({
     timeout: 5000
 })
 
+//request interceptors handling the token append to headers
+axiosInstance.interceptors.request.use(
+    (config)=>{
+            const token = sessionStorage.getItem("token")
+            if(token){
+                config.headers.Authorization = `Barrer ${token}`
+            }
+            return config
+    },(error)=>{
+       return Promise.reject(error)
+    }
+)
+
 // Global error handling
 axiosInstance.interceptors.response.use(
     (response) => {
